@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fueler Library — All 16 Books, One Shelf</title>
+<meta name="description" content="Pintu's Fueler Digital Bundle merged into one searchable library: summaries, verdicts and action plays for all 16 items.">
+<style>
+:root{--paper:#faf6ee;--ink:#1d1710;--muted:#6f6252;--amber:#b45309;--amber2:#f59e0b;--card:#fffdf8;--line:#e7dcc8;--green:#166534;--red:#991b1b;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--amber)}header{padding:56px 20px 28px;max-width:1120px;margin:auto}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--amber)}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,6vw,64px);line-height:1.02;margin:10px 0 14px}
+.sub{color:var(--muted);max-width:720px;font-size:18px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;min-width:140px}
+.stat b{font-size:26px;display:block;font-family:Georgia,serif}.stat span{color:var(--muted);font-size:13px}
+main{max-width:1120px;margin:auto;padding:10px 20px 70px}
+.controls{position:sticky;top:0;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);padding:14px 0;z-index:5}
+input[type=search]{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-family:Georgia,serif;font-size:21px;line-height:1.2;margin:0}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.tag.use{color:var(--green);border-color:#bbd8c2}.tag.skim{color:var(--amber)}.tag.archive{color:var(--red)}
+.card p{color:var(--muted);margin:0;flex:1}
+.card button{align-self:flex-start;background:none;border:none;color:var(--amber);font-weight:700;cursor:pointer;padding:0;font-size:15px}
+section.plays{margin-top:56px}h2{font-family:Georgia,serif;font-size:32px;margin:0 0 6px}
+.playgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.play{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:22px}
+.play h3{margin:0 0 8px;font-family:Georgia,serif}.play p{color:#d8cbb4;margin:0}
+dialog{border:1px solid var(--line);border-radius:20px;max-width:640px;width:calc(100% - 32px);padding:28px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,14,6,.55)}dialog h3{font-family:Georgia,serif;font-size:28px;margin:0 0 10px}
+dialog .close{float:right;border:none;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+footer{max-width:1120px;margin:auto;padding:0 20px 48px;color:var(--muted);font-size:14px}
+.empty{display:none;color:var(--muted);padding:40px 0;text-align:center}
+@media(max-width:560px){header{padding-top:36px}.stat{min-width:calc(50% - 6px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Fueler Digital Bundle · HackOdisha 6.0</div>
+  <h1>All 16 books.<br>One shelf.</h1>
+  <p class="sub">The whole Fueler bundle merged into one searchable library — what each book is, whether it's worth your time, and the three plays actually worth running. Book files stay in your Gumroad / Gmail / Notion access; this page is the map.</p>
+  <div class="stats">
+    <div class="stat"><b>16</b><span>items redeemed free</span></div>
+    <div class="stat"><b>1,139</b><span>PDF pages downloaded</span></div>
+    <div class="stat"><b>3</b><span>plays worth running</span></div>
+    <div class="stat"><b>$0</b><span>paid (list ≈ $741)</span></div>
+  </div>
+</header>
+<main>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search books — try “proof”, “twitter”, “react”, “freelance”…" aria-label="Search books">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No books match. Clear the search.</p>
+
+  <section class="plays">
+    <h2>The merged playbook</h2>
+    <p class="sub">Sixteen books, distilled. Everything useful in the bundle collapses into three moves:</p>
+    <div class="playgrid">
+      <div class="play"><h3>1 · Proof bucket</h3><p>Collect your best shipped work behind one link and lead outreach with it, not the CV. Sources: Proof of Work Guide, Twitter for Student, Remote Developer Guide.</p></div>
+      <div class="play"><h3>2 · Share-learning engine</h3><p>One real learning per post, reply to bigger accounts, DMs with clear context. Sources: Golden Twitter, Twitter for Student, Writing Playbook, CSS Threads (idea seeds only).</p></div>
+      <div class="play"><h3>3 · Freelance kit on standby</h3><p>Contract, invoice, client database and finance dashboard already duplicated into Notion — fill them when a client lands instead of drafting from scratch.</p></div>
+    </div>
+  </section>
+</main>
+<footer>Personal library index for Pintu Kumar · Summaries are original notes, not book content · Bonus “New Year Goal Planner” was not for sale and could not be redeemed · Built 13 Dec 2026</footer>
+<dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Close">✕</button><div id="dlgBody"></div></dialog>
+<script>
+const BOOKS=[
+{n:"Proof of Work Guide",c:"Proof of Work",v:"use",f:"Notion link",p:"$25",s:"What proof of work is and how to build it step by step — the bundle's core idea in its shortest form.",u:"The theory behind the proof-bucket page: one link that shows shipped work instead of claims."},
+{n:"Ultimate Freelancer's Kit",c:"Career & Freelance",v:"use",f:"Notion · in your workspace",p:"$66",s:"Financial dashboard, projects/tasks tracker, daily log, client database, contract and invoice templates.",u:"Already duplicated into your Notion. Fill-in ready when a freelance client lands."},
+{n:"Twitter for Student",c:"Writing & Content",v:"use",f:"PDF · 37 pp",p:"$25",s:"Short, practical guide to building in public: profile, posting, replies, DMs and turning attention into opportunities.",u:"Feeds the shorts/posts lane and the cold-DM pitch style."},
+{n:"A Guide to Start Your Career as a Remote Developer",c:"Career & Freelance",v:"skim",f:"PDF · 100 pp",p:"$25",s:"India-to-remote career packaging: tailored resume with metrics, discoverability, networking, negotiation.",u:"Confirms the current job-lane approach; no new tactic beyond the proof bucket."},
+{n:"Side Project Almanac",c:"Ideas",v:"skim",f:"Notion link",p:"$50",s:"150 monetised side projects with how they make money — a catalogue of small products that actually earn.",u:"The one idea book worth skimming for money-mission inspiration."},
+{n:"Golden Twitter",c:"Writing & Content",v:"skim",f:"PDF · 691 pp",p:"$50",s:"A large curated archive of high-performing Twitter threads from 2020–21.",u:"Pattern library for hooks and thread structure; dated examples, timeless shapes."},
+{n:"Fueler Writing Playbook",c:"Writing & Content",v:"skim",f:"Notion link",p:"$50",s:"Learning to write in public: first piece, proof-of-work examples and writing tools.",u:"Useful structure for posts and articles; beginner level."},
+{n:"50 Ultimate CSS Threads",c:"Frontend",v:"skim",f:"PDF · 311 pp",p:"$50",s:"Fifty compiled CSS threads of tricks and techniques, mostly 2021-era.",u:"Short-idea seeds only — verify against modern CSS before posting."},
+{n:"Google Search Like Pro Playbook",c:"Writing & Content",v:"archive",f:"Notion link",p:"$50",s:"Search operators and research techniques for finding things faster.",u:"Below current level; archive."},
+{n:"100+ Copywriting Proof of Work Ideas",c:"Ideas",v:"archive",f:"Notion link",p:"$70",s:"Portfolio project ideas for copywriters.",u:"Wrong domain; archive."},
+{n:"100+ Marketing Proof of Work Ideas",c:"Ideas",v:"archive",f:"Notion link",p:"$50",s:"Portfolio project ideas for marketers.",u:"Wrong domain; archive."},
+{n:"Front-End Developer Roadmap [2023]",c:"Frontend",v:"archive",f:"Notion link",p:"$50",s:"A 2023 learning roadmap for front-end development.",u:"Dated and below current level; archive."},
+{n:"100+ JavaScript Proof of Work Ideas",c:"Frontend",v:"archive",f:"Notion link",p:"$50",s:"Beginner-to-advanced JavaScript project ideas for a first portfolio.",u:"Below current level; archive."},
+{n:"Fueler Front-End Dev Playbook",c:"Frontend",v:"archive",f:"Notion link",p:"$50",s:"Front-end learning playbook for beginners.",u:"Below current level; archive."},
+{n:"100+ React Proof of Work Ideas",c:"Frontend",v:"archive",f:"Notion link",p:"$50",s:"React project ideas across beginner, intermediate and advanced levels.",u:"Below current level; archive."},
+{n:"UI/UX Design Playbook",c:"Design",v:"archive",f:"Notion link",p:"$50",s:"Introductory UI/UX design playbook.",u:"Beginner level; archive."}
+];
+const cats=["All",...new Set(BOOKS.map(b=>b.c))];let cat="All";
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty'),dlg=document.getElementById('dlg');
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.setAttribute('aria-pressed',c==='All');b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()};chips.appendChild(b)});
+const label={use:"● Use it",skim:"◐ Skim",archive:"○ Archive"};
+function render(){const t=q.value.toLowerCase();let shown=0;grid.innerHTML='';
+ BOOKS.filter(b=>(cat==='All'||b.c===cat)&&(b.n+' '+b.c+' '+b.s).toLowerCase().includes(t)).forEach(b=>{shown++;
+  const d=document.createElement('article');d.className='card';
+  d.innerHTML=`<div class="meta"><span class="tag ${b.v}">${label[b.v]}</span><span class="tag">${b.c}</span><span class="tag">${b.f}</span><span class="tag">list ${b.p}</span></div><h3></h3><p></p><button>Why it matters →</button>`;
+  d.querySelector('h3').textContent=b.n;d.querySelector('p').textContent=b.s;
+  d.querySelector('button').onclick=()=>{document.getElementById('dlgBody').innerHTML=`<div class="meta"><span class="tag ${b.v}">${label[b.v]}</span><span class="tag">${b.c}</span><span class="tag">${b.f}</span></div><h3></h3><p class="s"></p><p><strong>Use for:</strong> <span class="u"></span></p><p style="color:var(--muted)">Access: your Gumroad delivery mail / Notion workspace (private links are not published here).</p>`;
+   const B=document.getElementById('dlgBody');B.querySelector('h3').textContent=b.n;B.querySelector('.s').textContent=b.s;B.querySelector('.u').textContent=b.u;dlg.showModal()};
+  grid.appendChild(d)});
+ empty.style.display=shown?'none':'block'}
+q.addEventListener('input',render);render();
+</script>
+</body>
+</html>
